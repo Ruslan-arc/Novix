@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Novix AI — bepul IELTS tayyorlov: Reading, Listening, Speaking, Writing</title>
+<meta name="description" content="Novix AI: bepul IELTS tayyorlov platformasi. AI ustoz bilan gaplashing, Reading, Listening, Speaking va Writing mashqlarini bajaring.">
+<meta name="theme-color" content="#060b1f">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home" data-go="home"><img src="logo-mark.png" alt="Novix"><span class="lt">NOVIX</span><span class="pill">AI</span></a>
+  <nav id="tabs">
+    <button data-tab="home" class="on">Bosh</button>
+    <button data-tab="reading">Reading</button>
+    <button data-tab="listening">Listening</button>
+    <button data-tab="speaking">Speaking</button>
+    <button data-tab="writing">Writing</button>
+    <button data-tab="mentor">Nova</button>
+    <button data-tab="vocab">Lug'at</button>
+    <button data-tab="stats">Natijam</button>
+  </nav>
+  <div class="stats"><span id="streak">0 kun</span><span id="xp">0 XP</span></div>
+</header>
+
+<main>
+<section id="home" class="pane on">
+  <div class="hero">
+    <div class="hero-text">
+      <span class="chip">AI bilan IELTS tayyorlov · bepul</span>
+      <h1>IELTS 9 sari, har kuni 15 daqiqa.</h1>
+      <p>To'rt bo'lim, jonli AI ustoz va shaxsiy natijalar bitta joyda. Gaplashing, yozing, tinglang va o'sishingizni kuzating.</p>
+      <div class="goal"><button class="btn" data-go="mentor">Nova bilan gaplashish</button><button class="btn ghost" data-go="reading">Mashqni boshlash</button></div>
+      <small class="tag">Smarter. Faster. Together.</small>
+    </div>
+    <div class="hero-logo"><img src="logo-mark.png" alt="Novix AI"></div>
+  </div>
+
+  <h2 class="sec">Platforma</h2>
+  <div class="grid4">
+    <button class="tile t-m" data-go="mentor"><b>Nova, AI ustoz</b><span>O'zbekcha gaplashadi, his-tuyg'ulari yuzida ko'rinadi, ovozi bor</span></button>
+    <button class="tile t-r" data-go="reading"><b>Reading</b><span>Tayyor yoki AI yaratgan matnlar, javob izohlari</span></button>
+    <button class="tile t-l" data-go="listening"><b>Listening</b><span>Tinglang va savollarga birma-bir javob bering</span></button>
+    <button class="tile t-s" data-go="speaking"><b>Speaking</b><span>Mikrofon bilan examiner bilan suhbat va band baho</span></button>
+    <button class="tile t-w" data-go="writing"><b>Writing</b><span>Taymer bilan essey, 4 mezon bo'yicha tahlil</span></button>
+    <button class="tile t-v" data-go="vocab"><b>Lug'at</b><span>AI har mavzuda band 8-9 darajadagi so'zlar beradi</span></button>
+    <button class="tile t-n" data-go="stats"><b>Natijam</b><span>XP, ketma-ket kunlar, grafik va band tarixi</span></button>
+  </div>
+
+  <h2 class="sec">Qanday ishlaydi</h2>
+  <div class="steps">
+    <div><i>1</i><b>Mashqni tanlang</b><span>Reading, Listening, Speaking, Writing yoki lug'at.</span></div>
+    <div><i>2</i><b>AI bilan ishlang</b><span>Savollarga javob bering, Nova'dan tushuntirish so'rang.</span></div>
+    <div><i>3</i><b>O'sishni kuzating</b><span>Natijam bo'limida har kungi progressni ko'ring.</span></div>
+  </div>
+</section>
+
+<section id="reading" class="pane">
+  <h2>Reading</h2>
+  <div class="bar"><input id="r-topic" placeholder="Mavzu (masalan: climate, sleep, cities)"><button class="btn" id="r-new">AI yangi matn</button><button class="btn ghost" id="r-bank">Tayyor test</button></div>
+  <div id="r-box" class="split"></div>
+</section>
+
+<section id="listening" class="pane">
+  <h2>Listening</h2>
+  <div class="bar"><input id="l-topic" placeholder="Mavzu (masalan: university lecture, travel)"><select id="l-rate"><option value="0.8">Sekin</option><option value="0.95" selected>Oddiy</option><option value="1.1">Tez</option></select><button class="btn" id="l-new">AI yangi audio</button><button class="btn ghost" id="l-bank">Tayyor test</button></div>
+  <div id="l-box"></div>
+</section>
+
+<section id="speaking" class="pane">
+  <div class="s-head"><h2>Speaking</h2>
+    <select id="s-part"><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option></select>
+    <button class="btn ghost" id="s-start">Boshlash</button>
+    <button class="btn ghost" id="s-end">Natija</button></div>
+  <div id="s-chat" class="chat"></div>
+  <div class="s-dock">
+    <input id="s-in" placeholder="Yozing yoki mikrofonni bosing">
+    <button class="orb" id="s-mic" aria-label="Mikrofon">Gapir</button>
+    <button class="btn" id="s-send">Yuborish</button>
+  </div>
+</section>
+
+<section id="writing" class="pane">
+  <h2>Writing Task 2</h2>
+  <div class="w-grid">
+    <div>
+      <p id="w-q" class="prompt"></p>
+      <textarea id="w-text" placeholder="Kamida 250 so'z yozing..."></textarea>
+      <button class="btn" id="w-send">Baho olish</button>
+    </div>
+    <aside class="w-side">
+      <div class="clock" id="w-time">40:00</div>
+      <div id="w-count">0 so'z</div>
+      <ul><li>Task Response</li><li>Coherence</li><li>Lexical Resource</li><li>Grammar</li></ul>
+      <button class="btn ghost" id="w-new">Yangi savol</button>
+    </aside>
+  </div>
+  <div id="w-out" class="out"></div>
+</section>
+
+<section id="mentor" class="pane">
+  <div class="m-grid">
+    <aside class="m-side">
+      <div id="av" class="avatar" data-emo="neutral">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Nova">
+          <defs>
+            <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfe2ff"/><stop offset="1" stop-color="#8fb8ff"/></linearGradient>
+            <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1f55"/><stop offset="1" stop-color="#030820"/></linearGradient>
+            <linearGradient id="pod" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dc0ff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient>
+          </defs>
+          <ellipse cx="100" cy="196" rx="52" ry="5" fill="#000" opacity=".28"/>
+          <line x1="100" y1="32" x2="100" y2="17" stroke="#9dc3ff" stroke-width="5" stroke-linecap="round"/>
+          <path id="f-star" d="M100 0 L104 9 L113 13 L104 17 L100 26 L96 17 L87 13 L96 9Z" fill="#36c6ff"/>
+          <ellipse cx="9" cy="108" rx="9" ry="21" fill="url(#pod)"/><ellipse cx="191" cy="108" rx="9" ry="21" fill="url(#pod)"/>
+          <rect x="14" y="30" width="172" height="156" rx="64" fill="url(#shell)"/>
+          <path d="M34 62 Q40 40 66 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+          <rect x="30" y="50" width="140" height="116" rx="52" fill="url(#visor)" stroke="#3b63c9" stroke-width="2.5"/>
+          <path d="M48 66 Q70 56 96 56" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".12"/>
+          <g id="f-cheeks" fill="#ff7aa8" opacity="0"><ellipse cx="50" cy="136" rx="13" ry="7"/><ellipse cx="150" cy="136" rx="13" ry="7"/></g>
+          <g id="f-face" style="color:#5fe3ff">
+            <g id="f-eyes">
+              <path id="f-el" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path id="f-er" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <g id="f-hl" fill="#fff"><circle id="f-hl1" r="4"/><circle id="f-hl2" r="4"/><circle id="f-hl3" r="1.8"/><circle id="f-hl4" r="1.8"/></g>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path id="f-bl"/><path id="f-br"/></g>
+            <path id="f-mouth" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <path id="f-tear" d="M58 124 Q52 136 58 144 Q64 136 58 124Z" fill="#bfe6ff" opacity="0"/>
+          <path id="f-sweat" d="M152 62 Q145 74 152 82 Q159 74 152 62Z" fill="#bfe6ff" opacity="0"/>
+          <g id="f-tears" opacity="0" fill="#bfe6ff">
+            <path class="tf" d="M58 120 Q51 133 58 141 Q65 133 58 120Z"/><path class="tf t2" d="M58 120 Q51 133 58 141 Q65 133 58 120Z"/>
+            <path class="tf" d="M142 120 Q135 133 142 141 Q149 133 142 120Z"/><path class="tf t2" d="M142 120 Q135 133 142 141 Q149 133 142 120Z"/>
+          </g>
+        </svg>
+      </div>
+      <div class="m-name"><b>Nova</b><span id="m-emo">Xotirjam</span></div>
+      <div class="seg" id="m-gender"><button data-g="f">Ayol ovozi</button><button data-g="m">Erkak ovozi</button></div>
+      <label class="hint"><input type="checkbox" id="m-voice"> Avto ovoz </label>
+      <div id="m-note" class="hint"></div>
+    </aside>
+    <div class="m-main">
+      <div id="m-chat" class="chat"></div>
+      <div id="m-pic" class="hint"></div>
+      <div class="s-dock"><label class="btn ghost attach" title="Rasm yuborish">Rasm<input type="file" id="m-img" accept="image/*" hidden></label><input id="m-in" placeholder="Nova'ga yozing..."><button class="orb" id="m-mic" aria-label="Mikrofon">Gapir</button><button class="btn" id="m-send">Yuborish</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="vocab" class="pane">
+  <h2>Lug'at kartochkalari</h2>
+  <div class="bar"><input id="v-topic" placeholder="Mavzu (masalan: environment)"><button class="btn" id="v-new">AI bilan 10 ta so'z</button></div>
+  <div id="v-card" class="flash" tabindex="0"></div>
+  <div class="bar"><button class="btn ghost" id="v-prev">Oldingi</button><span id="v-pos"></span><button class="btn" id="v-next">Keyingi</button></div>
+</section>
+
+<section id="stats" class="pane">
+  <h2>Natijam</h2>
+  <div id="st-box"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div><b>Novix AI</b> · Smarter. Faster. Together.</div>
+</footer>
+<script src="bank.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
